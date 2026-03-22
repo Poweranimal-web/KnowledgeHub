@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Knowledge Hub</title></head>
+<body>
+    <h1>Керування базою знань</h1>
+    
+    <a href="/new" style="display: inline-block; padding: 10px; background: blue; color: white; text-decoration: none;">
+        + Додати новий запис
+    </a>
+    <a href="/fetch">Запустити Парсер</a>
+    
+    <hr>
+    
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Заголовок</th>
+            <th>Дії</th>
+        </tr>
+        <tr th:each="r : ${resources}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.title}"></td>
+            <td>
+                <a th:href="@{'/edit/' + ${r.id}}">Редагувати</a>
+                
+                <form th:action="@{'/web-delete/' + ${r.id}}" method="post" style="display:inline;">
+                    <button type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
